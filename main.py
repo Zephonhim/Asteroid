@@ -1,7 +1,11 @@
 import pygame
 from constants import SCREEN_HEIGHT
 from constants import SCREEN_WIDTH
+from constants import PLAYER_RADIUS
 from logger import log_state
+from circleshape import CircleShape
+from player import Player
+
 def main():
     print("Starting Asteroids with pygame version: (%s)" % pygame.version.ver )
 
@@ -15,14 +19,18 @@ def main():
     dt = 0
 
 
+    player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+
     while True:
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
+        player.draw(screen)
         pygame.display.flip()
         clock.tick(60)
-        print(dt)
+    
+
 if __name__ == "__main__":
     main()

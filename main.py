@@ -1,11 +1,10 @@
 import pygame
-from constants import PLAYER_TURN_SPEED
-from constants import SCREEN_HEIGHT
-from constants import SCREEN_WIDTH
-from constants import PLAYER_RADIUS
+from constants import *
 from logger import log_state
 from circleshape import CircleShape
 from player import Player
+from asteroidfield import AsteroidField
+from asteroid import Asteroid
 
 def main():
     print("Starting Asteroids with pygame version: (%s)" % pygame.version.ver )
@@ -21,9 +20,13 @@ def main():
 
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
 
+    AsteroidField.containers = (updatable)
+    Asteroid.containers = (asteroids, updatable, drawable)
     Player.containers = (updatable, drawable)
 
+    asteroidfield = AsteroidField()
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
 
     while True:

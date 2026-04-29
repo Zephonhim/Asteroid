@@ -1,7 +1,4 @@
-from constants import LINE_WIDTH
-from constants import PLAYER_SPEED
-from constants import PLAYER_RADIUS
-from constants import PLAYER_TURN_SPEED
+from constants import *
 from circleshape import CircleShape
 import pygame
 

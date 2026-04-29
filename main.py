@@ -43,11 +43,19 @@ def main():
 
         for item in updatable:
             item.update(dt)
+        
         for asteroid in asteroids:
             if (player.position).distance_to(asteroid.position) < player.radius + asteroid.radius:
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+        
+        for asteroid in asteroids:
+            for shot in shots:
+                if (shot.position).distance_to(asteroid.position) < shot.radius + asteroid.radius:
+                    shot.kill()
+                    asteroid.split()
+                    log_event("asteroid_shot")
 
         for item in drawable:
             item.draw(screen)

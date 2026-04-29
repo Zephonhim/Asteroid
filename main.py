@@ -1,6 +1,7 @@
+import sys
 import pygame
 from constants import *
-from logger import log_state
+from logger import *
 from circleshape import CircleShape
 from player import Player
 from asteroidfield import AsteroidField
@@ -34,10 +35,18 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        
         screen.fill("black")
 
         for item in updatable:
             item.update(dt)
+
+        for asteroid in asteroids:
+            if (player.position).distance_to(asteroid.position) < player.radius + asteroid.radius:
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
         for item in drawable:
             item.draw(screen)
         
